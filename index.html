@@ -1,0 +1,205 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三年生活計畫</title><style>
+:root{
+  --bg:#f7f5ef;
+  --bg-2:#f1eee5;
+  --paper:#fffefb;
+  --card:#ffffffd9;
+  --line:#dde4d8;
+  --line-2:#edf1eb;
+  --text:#23342d;
+  --muted:#64756d;
+  --primary:#335d4b;
+  --primary-2:#416f5c;
+  --primary-soft:#e7f0ea;
+  --shadow:0 12px 30px rgba(32,52,44,.08);
+  --shadow-sm:0 6px 18px rgba(32,52,44,.06);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--text);
+  font:15px/1.72 system-ui,'Segoe UI','Microsoft JhengHei',sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(186,208,191,.35), transparent 28%),
+    radial-gradient(circle at top left, rgba(221,206,182,.35), transparent 24%),
+    linear-gradient(180deg,#fbfaf7 0%, var(--bg) 28%, var(--bg-2) 100%);
+}
+button,input,textarea,select{font:inherit}
+a{color:inherit}
+header{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg, #244439 0%, #345c4b 55%, #557562 100%);
+  color:#fff;
+  padding:34px max(5vw,20px) 28px;
+  box-shadow:var(--shadow-sm);
+}
+header::before,header::after{
+  content:'';
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:.18;
+}
+header::before{width:260px;height:260px;right:-80px;top:-110px;background:#dce8dc}
+header::after{width:200px;height:200px;left:-70px;bottom:-110px;background:#f4ead4}
+.header-inner{position:relative;z-index:1;max-width:1100px;margin:auto}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);font-size:12px;letter-spacing:.04em;margin-bottom:12px}
+header h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.18;letter-spacing:.01em}
+header p{margin:10px 0 0;color:#e7efe8;max-width:700px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-tags span{display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);font-size:13px;color:#f5fbf6}
+nav{
+  position:sticky;top:0;z-index:5;
+  display:flex;overflow:auto;gap:8px;
+  padding:12px max(4vw,16px);
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(221,228,216,.8);
+}
+nav::-webkit-scrollbar{height:0}
+button{
+  cursor:pointer;
+  border:1px solid #cfd8cf;
+  border-radius:999px;
+  padding:9px 14px;
+  background:#fff;
+  color:var(--primary);
+  white-space:nowrap;
+  transition:.2s ease;
+  box-shadow:0 2px 0 rgba(0,0,0,.02);
+}
+button:hover{transform:translateY(-1px);box-shadow:0 8px 14px rgba(41,68,58,.08)}
+button.active,button.primary{background:linear-gradient(180deg,var(--primary-2),var(--primary));color:white;border-color:var(--primary)}
+button.active{box-shadow:0 10px 20px rgba(51,93,75,.18)}
+main{max-width:1100px;margin:auto;padding:22px 16px 38px}
+section{display:none}
+section.active{display:block}
+.card{
+  background:var(--card);
+  border:1px solid rgba(221,228,216,.9);
+  border-radius:var(--radius);
+  padding:18px;
+  margin:14px 0;
+  box-shadow:var(--shadow-sm);
+  backdrop-filter:blur(8px);
+}
+.card:hover{box-shadow:var(--shadow)}
+h2,h3{margin:0 0 12px}
+h2{font-size:30px;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+h2::before{content:'';width:10px;height:28px;border-radius:99px;background:linear-gradient(180deg,#6e9987,#315a49)}
+h3{font-size:18px}
+.muted,small{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.cols .card{margin:0}
+label.task{
+  display:flex;align-items:start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-2);cursor:pointer
+}
+label.task:last-child{border-bottom:none}
+input[type=checkbox]{accent-color:var(--primary);width:18px;height:18px;flex:none;margin-top:4px}
+input:checked+span{text-decoration:line-through;color:#7a877f}
+input:not([type=checkbox]),textarea,select{
+  border:1px solid #d4ddd3;border-radius:12px;padding:10px 12px;background:#fcfdfa;color:inherit;max-width:100%;width:100%;transition:.18s ease
+}
+input:not([type=checkbox]):focus,textarea:focus,select:focus{outline:none;border-color:#86a694;box-shadow:0 0 0 4px rgba(92,132,111,.12)}
+textarea{min-height:96px;resize:vertical}
+progress{width:100%;height:12px;accent-color:#517b60}
+table{border-collapse:separate;border-spacing:0;width:100%;overflow:hidden;border-radius:14px;border:1px solid var(--line)}
+td,th{padding:10px 11px;text-align:left;border-bottom:1px solid #e8ede7;vertical-align:top;background:rgba(255,255,255,.65)}
+th{background:#eef4ef;color:#39594b;font-weight:700}
+tr:last-child td{border-bottom:none}
+.scroll{overflow:auto}
+.mandala{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:730px}
+.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px;border-radius:16px;border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.cell{display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.78);padding:8px 5px;min-height:64px;font-size:12px;white-space:normal;border:0;border-radius:10px;line-height:1.45;color:#2f443b}
+.cell.mid{font-weight:700;background:rgba(255,255,255,.34);color:#234136}
+.cell.done{background:linear-gradient(180deg,#426d59,#2f5645);color:white;box-shadow:0 8px 16px rgba(51,93,75,.18)}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stat{font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--primary)}
+.bar{display:grid;grid-template-columns:150px repeat(12,minmax(24px,1fr));gap:4px;min-width:620px;align-items:center;font-size:12px;margin:7px 0}.bar span{text-align:center}.bar i{height:20px;background:#edf0ec;border-radius:6px}.bar i.on{background:var(--c);box-shadow:inset 0 -1px 0 rgba(0,0,0,.05)}
+.note{background:#f3f5f1;border:1px solid #e4eae2;padding:12px 14px;border-radius:14px}.danger{color:#9b493d}
+footer{padding:20px 16px 38px;text-align:center;color:#68776c}
+.footer-pill{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(221,228,216,.9);box-shadow:var(--shadow-sm)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:8px}.kpi{padding:14px;border-radius:16px;background:linear-gradient(180deg,#fff,#f8faf7);border:1px solid var(--line);box-shadow:var(--shadow-sm)}.kpi b{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}.kpi strong{font-size:24px;color:var(--primary)}
+@media(max-width:700px){
+  header{padding:28px 16px 24px}
+  header p{font-size:14px}
+  main{padding:16px 12px 30px}
+  .card{padding:14px}
+  h2{font-size:24px}
+  .mandala{min-width:680px}
+}
+
+:root{--bg:#f6f8fc;--bg-2:#eef4fc;--paper:#fff;--card:#fff;--line:#dce5f3;--line-2:#eef2f8;--text:#24334b;--muted:#65748c;--primary:#2455af;--primary-2:#346dd3;--primary-soft:#e9f1ff;--shadow:0 12px 32px #23477b14;--shadow-sm:0 5px 18px #23477b0c;--radius:20px;--orange:#ff9148}
+body{background:#f5f8fd;font-family:system-ui,-apple-system,'Microsoft JhengHei',sans-serif}header{background:linear-gradient(112deg,#174b9e,#3879d9);padding:28px max(5vw,20px) 30px}header::before{background:#ffb66c;opacity:1;width:190px;height:190px;right:-65px;top:-75px}header::after{background:#a7ccff;opacity:.24}header p{color:#e8f2ff} .hero-kicker{background:#ffad6c;color:#263b61;font-weight:700;letter-spacing:.12em}.hero-tags span{background:#ffffff15;color:white}.hero-tags span:first-child{background:#fff0e2;color:#884514;border-color:transparent}nav{background:#ffffffed;border-color:#dce5f3;scrollbar-width:none}nav button{border-color:transparent;background:transparent;color:#526783;box-shadow:none}nav button.active{background:#e6efff;color:#174b9e;border-color:#c7dbff;box-shadow:none}button{border-color:#d5e0ef;color:#2455af}button.primary{background:#2455af;border-color:#2455af;color:#fff}h2::before{background:#ff9148;width:7px;height:26px}h3{color:#29466c}.card{border-color:#dce5f3;backdrop-filter:none}.kpi{background:#fff;border-color:#dce5f3;border-top:4px solid #6ea1f4}.kpi:first-child,.kpi:last-child{border-top-color:#ff9148}.kpi strong{color:#2455af}.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}input[type=checkbox]{accent-color:#2455af;width:22px;height:22px}input:not([type=checkbox]),textarea,select{background:#f9fbff;border-color:#d7e2f2;font-size:16px}input:not([type=checkbox]):focus,textarea:focus,select:focus{border-color:#6699e9;box-shadow:0 0 0 3px #e2edff}progress{accent-color:#f58a40}th{background:#edf3ff;color:#31568f}td,th{border-color:#e8eef7} .cell.done{background:#2455af;color:white}.cell.mid{color:#24334b}.bar i{background:#edf2f9}.footer-pill{white-space:normal;border-color:#dce5f3}.toolbar #date{width:auto;flex:1}.toolbar>input:not([type=checkbox]){flex:1;min-width:0}.note-thread{margin:12px 0 4px;border:1px solid #dce5f3;border-radius:16px;background:#f8faff;padding:12px}.note-top{display:flex;justify-content:space-between;align-items:center;color:#31568f;font-size:13px;font-weight:700;margin-bottom:10px}.comment{background:white;border:1px solid #e0e9f6;border-left:3px solid #ffad73;border-radius:12px;padding:12px;margin:8px 0}.comment-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#65748c;font-size:12px}.comment-actions{display:flex;gap:5px}.comment-actions button{font-size:13px;padding:5px 10px;box-shadow:none}.comment-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 2px;color:#24334b}.compose{display:grid;gap:8px;margin-top:12px}.compose textarea{min-height:78px;background:white}.compose button{justify-self:end;background:#ffad6c;color:#502b14;border-color:#ffad6c;font-weight:700}.comment .editbox{margin-top:8px}.empty-comment{font-size:13px;color:#65748c;margin:6px 0}.comment-edit-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}.save-status{font-size:12px;color:#526783}.footer-pill{color:#526783} @media(max-width:700px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px}.kpi strong{font-size:22px}header h1{font-size:29px}header p{max-width:85%}.cols{grid-template-columns:minmax(0,1fr)}.card{min-width:0}.card .card{padding:12px}.hero-tags{gap:5px}.hero-tags span{font-size:11px;padding:5px 8px}.mandala{min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.nine{padding:3px;gap:2px;border-radius:8px}.cell{min-height:39px;font-size:9px;padding:2px 0;border-radius:4px;overflow-wrap:anywhere}nav{padding:9px 12px}nav button{padding:9px 12px} .comment-actions button{min-height:36px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* V5: warm paper / dusty blue / apricot */
+:root{--bg:#F5F3EF;--bg-2:#E7E1D8;--paper:#FFFEFC;--card:#FFFEFC;--line:#DAD8D2;--line-2:#EAE7E1;--text:#303D47;--muted:#56636C;--primary:#526D82;--primary-2:#526D82;--primary-soft:#E7EDF0;--orange:#D7A184;--shadow:0 3px 14px #303D4709;--shadow-sm:0 2px 8px #303D4706;--radius:14px}
+body{background:var(--bg);color:var(--text)}
+header{background:#E7EDF0;color:var(--text);box-shadow:none;border-bottom:1px solid #D6DFE4;padding:26px max(5vw,16px)}
+header::before,header::after{display:none}header p{color:#52616D;max-width:100%}.hero-kicker{background:transparent;color:#52616D;padding:0;backdrop-filter:none;letter-spacing:.10em;font-weight:600}.hero-tags span,.hero-tags span:first-child{background:#FFFEFC;border:1px solid #D6DFE4;color:#465C6C}.hero-tags span:first-child{background:#F1E1D7;color:#754B34;border-color:#E6CDBE}
+nav{background:#F5F3EFF5;border-color:var(--line);box-shadow:none}nav button{color:#4B5D69;background:transparent}nav button.active{background:#526D82;color:#fff;border-color:#526D82}button{border-color:#CBD2D5;color:#465F73;border-radius:10px;background:#FFFEFC;box-shadow:none}button:hover{transform:none;box-shadow:none;background:#E7EDF0}button.primary,button.active{background:#526D82;color:white;border-color:#526D82;box-shadow:none}button.primary:hover{background:#435C70}h2::before{background:#B98265;width:5px;height:24px}h3{color:#303D47}.card{border-color:var(--line);box-shadow:var(--shadow-sm)}.card:hover{box-shadow:var(--shadow-sm)}.kpi{background:var(--paper);border-color:var(--line);border-top:3px solid #B7C9D6;box-shadow:none}.kpi:first-child,.kpi:last-child{border-top-color:#D7A184}.kpi strong,.stat{color:#526D82}input[type=checkbox]{accent-color:#526D82}input:not([type=checkbox]),textarea,select{background:#F9F8F5;border-color:#CBCFCF}input:not([type=checkbox]):focus,textarea:focus,select:focus{border-color:#526D82;box-shadow:0 0 0 3px #DDE5EB}progress{accent-color:#526D82}th{background:#E7EDF0;color:#3F5566}td,th{border-color:var(--line-2)}td{background:var(--paper)}.cell{color:#303D47;background:#FFFEFCE6}.cell.mid{color:#303D47}.cell.done{background:#526D82;color:white;box-shadow:none}.bar i{background:#E9E6E0}.note{background:#F5F3EF;border-color:var(--line)}.note-thread{background:#F5F3EF;border-color:var(--line)}.note-top{color:#465F73}.comment{background:var(--paper);border-color:var(--line);border-left:3px solid #D7A184}.comment-meta,.empty-comment,.save-status,.footer-pill,footer{color:#56636C}.comment-text{color:#303D47}.compose textarea{background:var(--paper)}.compose button{background:#D7A184;border-color:#D7A184;color:#303D47}.compose button:hover{background:#C99275}.footer-pill{background:#FFFEFC;border-color:var(--line);box-shadow:none}.danger{color:#9B493D}button:focus-visible{outline:2px solid #526D82;outline-offset:3px}
+@media(max-width:700px){header{padding:22px 16px}header p{max-width:100%}.hero-tags span{font-size:11px}.card{border-radius:14px}.comment-actions button{min-height:40px}}
+
+.edit-trigger{display:block;margin-top:12px;font-size:13px}dialog{border:1px solid #d8d5cf;border-radius:18px;background:#fffefa;color:#303d47;width:min(94vw,650px);max-height:88dvh;padding:18px;overflow:auto}dialog::backdrop{background:#303d4766}.edit-row{border:1px solid #e4e0d9;padding:12px;margin:10px 0;border-radius:12px}.edit-row label{display:block;margin:8px 0}.editor-footer{position:sticky;bottom:0;background:#fffefa;padding:10px 0;justify-content:flex-end}.edit-row .toolbar button{padding:5px 12px}select{max-width:100%}
+</style><header><div class="header-inner"><div class="hero-kicker">LIFE JOURNAL  /  2027–2029</div><h1>保持健康<span style="color:#B98265">.</span></h1><p>三年生活手帳｜每天一點點，累積自己的生活。</p><div class="hero-tags"><span>健康核心</span><span>論文與畢業</span><span>專業進修</span><span>創作場次</span><span>手機勾選追蹤</span></div></div></header><nav id="nav"></nav><main id="main"></main><footer><div class="footer-pill">本機自動儲存 · 歷史備份 · 無雲端同步</div></footer><script>
+const groups=Array.from({length:8},(_,i)=>['主軸 '+(i+1),'#DDE6ED',Array.from({length:8},(_,j)=>'目標 '+(j+1)).join('|')]);
+const tabs=['今日','81格','三年時間線','論文','國考與進修','創作','健康','收入與生活','跨年前整頓','資料管理'];const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());let day=today(),state={checks:{},days:{},values:{}};try{const s=JSON.parse(localStorage.getItem('daily_nichi_v6'));if(s)state=s}catch(e){};let tab=0;const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));function save(){try{const raw=JSON.stringify(state);localStorage.setItem('daily_nichi_v6',raw);snapshot(raw);return true}catch(e){alert('無法儲存，請匯出備份。');return false}}function check(k,t){return `<label class="task"><input type="checkbox" data-k="${esc(k)}" ${state.checks[k]?'checked':''}><span>${esc(t)}</span></label>`}function list(k,a){return editableList(k,a)}function card(t,b){return `<div class="card"><h3>${t}</h3>${b}</div>`}function table(head,rows){return `<div class="scroll"><table><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}function field(k,placeholder='',type='text'){return `<input data-v="${k}" type="${type}" value="${esc(state.values[k])}" placeholder="${esc(placeholder)}">`}function comments(k){const arr=state.comments?.[k];if(Array.isArray(arr))return arr;const old=state.values[k];return typeof old==='string'&&old.trim()?[{id:'legacy',text:old,at:null}]:[]}
+function commentDate(x){return x?new Date(x).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}):'舊版備註・原日期未記錄'}
+function note(k,p){let a=comments(k);return `<div class="note-thread" data-thread="${esc(k)}"><div class="note-top"><span>留言紀錄</span><span>${a.length} 則</span></div><div class="comment-list">${a.length?a.map((x,i)=>`<article class="comment"><div class="comment-meta"><span>${esc(commentDate(x.at))}${x.edited?' · 已編輯':''}</span><div class="comment-actions"><button type="button" onclick="editComment('${k}',${i},this)">編輯</button><button type="button" onclick="deleteComment('${k}',${i},this)">刪除</button></div></div><div class="comment-text">${esc(x.text)}</div></article>`).join(''):'<p class="empty-comment">還沒有留言，可以從第一則開始。</p>'}</div><div class="compose"><textarea aria-label="新增留言" placeholder="${esc(p)}" data-draft="${esc(k)}">${esc(state.drafts?.[k]||'')}</textarea><button type="button" onclick="addComment('${k}',this)">＋ 新增留言</button></div><div class="save-status">草稿與留言皆自動儲存於此裝置</div></div>`}
+function storeComments(k,a){state.comments??={};state.comments[k]=a;return save()}
+function refreshThread(k,el){let root=el.closest('.note-thread');let p=root.querySelector('[data-draft]').placeholder;root.outerHTML=note(k,p);bindDrafts()}
+function bindDrafts(){document.querySelectorAll('[data-draft]').forEach(el=>el.oninput=()=>{state.drafts??={};state.drafts[el.dataset.draft]=el.value;save()})}
+function addComment(k,el){let t=el.closest('.note-thread').querySelector('[data-draft]').value.trim();if(!t)return;let a=comments(k).slice();a.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),text:t,at:new Date().toISOString()});state.drafts??={};delete state.drafts[k];storeComments(k,a);refreshThread(k,el)}
+function editComment(k,i,el){let art=el.closest('.comment');if(art.querySelector('.editbox'))return;let x=comments(k)[i];if(!x)return;let body=art.querySelector('.comment-text');body.hidden=true;let b=document.createElement('div');b.className='editbox';b.innerHTML=`<textarea aria-label="編輯留言">${esc(x.text)}</textarea><div class="comment-edit-actions"><button type="button" class="cancel">取消</button><button type="button" class="primary commit">儲存修改</button></div>`;art.append(b);b.querySelector('.cancel').onclick=()=>{b.remove();body.hidden=false};b.querySelector('.commit').onclick=()=>{let t=b.querySelector('textarea').value.trim();if(!t)return;let a=comments(k).slice();a[i]={...a[i],text:t,edited:new Date().toISOString()};storeComments(k,a);refreshThread(k,el)};b.querySelector('textarea').focus()}
+function deleteComment(k,i,el){if(!confirm('確定刪除這則留言？'))return;let a=comments(k).slice();a.splice(i,1);snapshot(JSON.stringify(state),true);storeComments(k,a);refreshThread(k,el)}
+const daily=[];const creative=[];
+const thesis=[];
+function infoText(k){return esc(state.config.info?.[k]||'').replace(/&lt;p&gt;/g,'<p>').replace(/&lt;\/p&gt;/g,'</p>')}function render(){ ensureConfig();document.getElementById('nav').innerHTML=state.config.order.filter(i=>!state.config.hidden.includes(i)||i===9).map(i=>`<button class="${i===tab?'active':''}" onclick="go(${i})">${esc(state.config.names[i]||tabs[i])}</button>`).join('')+state.config.pages.filter(p=>!p.archived).map(p=>`<button class="${tab===p.id?'active':''}" onclick="go('${p.id}')">${esc(p.title)}</button>`).join('');let h=(!state.config.info?'<div class="card"><h3>開始使用</h3><p>請在手機匯入私人計畫 JSON，或自行建立項目。</p><button onclick="go(9)">前往資料管理</button></div>':'')+`<h2>${esc(state.config.names[tab]||tabs[tab]||state.config.pages.find(p=>p.id===tab)?.title||'自訂頁面')}</h2>`;if(tab===0){const n=dailyRows().filter(x=>state.checks['d'+day+'-'+x.id]).length;const sleep=state.values['log'+day+'0']||'—';const thesisH=state.values['log'+day+'1']||'—';const mood=state.values['log'+day+'9']||'—';h+=`<div class="toolbar"><input type="date" id="date" value="${day}" onchange="day=this.value;render()"><button onclick="day=today();render()">今天</button></div><div class="kpi-grid"><div class="kpi"><b>今日健康</b><strong>${n}/${dailyRows().length}</strong></div><div class="kpi"><b>睡眠</b><strong>${esc(sleep)}</strong></div><div class="kpi"><b>論文時數</b><strong>${esc(thesisH)}</strong></div><div class="kpi"><b>心情</b><strong>${esc(mood)}</strong></div></div><div class="cols">${card('今日健康',`<div class="stat">${n}/${dailyRows().length}</div><progress max="${Math.max(1,dailyRows().length)}" value="${n}"></progress>${dailyRows().map(x=>check('d'+day+'-'+x.id,x.text)).join('')}${day===today()?editListButton('daily'):''}`)}${card('今日重要成果',[1,2,3].map(i=>`<div class="toolbar" style="margin:8px 0">${check('task'+day+i,'任務 '+i)}${field('tasktext'+day+i,'具體成果')}</div>`).join('')+'<p>明天第一步</p>'+note('next'+day,'寫下最小可執行動作'))}</div>`+card('實際投入與身心狀態',`<div class="cols">${['睡眠','論文','國考','創作','打工','娛樂','運動','飲水ml','精神1–5','心情1–5'].map((x,i)=>`<label>${x}${i<7?'（小時）':''}<br>${field('log'+day+i,'','number')}</label>`).join('')}</div><p>今日成果／心情</p>${note('journal'+day,'簡短記錄即可')}`)}
+if(tab===1){let gs=state.config.goals||groups;let all=[...gs.slice(0,4),['保持健康','#B7C9D6',''],...gs.slice(4)];h+='<p class="muted">點擊外圍細項標記已建立的長期習慣或能力；日常打卡請到「今日」。</p><div class="scroll"><div class="mandala">'+all.map((g,j)=>{let a=j===4?gs.map(g=>g[0]):g[2].split('|');a.splice(4,0,g[0]);return `<div class="nine" style="background:${g[1]}">${a.map((t,i)=>i===4||j===4?`<div class="cell ${i===4?'mid':''}">${esc(t)}</div>`:`<button class="cell ${state.checks['goal'+j+'-'+i]?'done':''}" onclick="toggle('goal${j}-${i}')">${esc(t)}</button>`).join('')}</div>`}).join('')+'</div></div>';h+='<button onclick="editGoals()">編輯81格文字</button>';h+=card('長期目標備註',note('goalnotes','自己的定義、成果與調整'))}
+if(tab===2){h+=card('2027–2029',table(['年度','方向'],(state.config.info?.timeline||[])));let bars=[];h+=yearPicker();bars=ganttRows(bars);h+=card(planYear+'年度甘特圖',`<div class="scroll"><div class="bar"><b>項目</b>${Array.from({length:12},(_,i)=>`<span>${i+1}月</span>`).join('')}</div>${bars.map(({row:[t,s,e,c]})=>`<div class="bar" style="--c:${c}"><b>${esc(t)}</b>${Array.from({length:12},(_,i)=>`<i class="${i>=s&&i<e?'on':''}"></i>`).join('')}</div>`).join('')}</div><p class="muted">月份示意；實際期限見各專頁。</p><button onclick="editGantt()">編輯甘特圖</button>`);h+=card('每週168小時',`<div class="cols">${(state.config.info?.weekly||[]).map((x,i)=>{let [t,v]=x.split('|');return `<label>${t}<br><input type="number" min="0" data-v="week${i}" value="${esc(state.values['week'+i]??v)}"></label>`}).join('')}</div><p id="weeksum"></p>`)}
+if(tab===3){h+=yearPicker();if(planYear!==2027){h+=card('年度論文任務',editableList('thesisY'+planYear,[]))+card('研究紀錄',note('thesisnotesY'+planYear,'年度研究紀錄'))}else{h+=card(infoText('thesisTitle'),infoText('thesisIntro')+table(['日期','成果'],thesisRows().map(x=>[esc(x.date),check('thesis'+x.id,x.text)]))+editListButton('thesis')+'<p class="muted">期限請自行確認。</p>');h+=card('研究紀錄',note('thesisnotes','史料來源、分析成果、教授意見、卡住的問題'))}}
+if(tab===4){h+=card('應考策略',infoText('exam'));h+=card('閱讀書單（待查證版本與考科）',list('books',[]));h+=card('雜學與實務敏感度',list('knowledge',[])+note('knowledgeNotes','閱讀與案例筆記；'))}
+if(tab===5){h+=yearPicker();h+=card(planYear+' 年創作計畫',(planYear===2027?infoText('artIntro'):'<p>新增本年度的作品。</p>')+creativeRows().map(x=>{let r=x.row,i=x.id;let p=Number(state.values[artKey('pages',i)]??0),max=r[3];return card(esc(r[0])+' · '+esc(r[1]),`<p>${esc(r[4])}｜完稿 ${esc(r[2])}</p><p>已完成頁數 ${field(artKey('pages',i),'0','number')} / ${max}P</p><progress max="${max}" value="${p}"></progress>${list(artKey('art',i),['故事大綱','分鏡','草稿','線稿','完稿','排版／交稿'])}${note(artKey('artnote',i),'作品備註')}`)}).join('')+`<button onclick="editWorks()">編輯作品與場次</button>`);h+=card('印刷物與場次',list(planYear===2027?'print':'printY'+planYear,planYear===2027?[]:[]))}
+if(tab===6){h+=card('身體與心理健康',table(['面向','標準'],(state.config.info?.health||[])));h+=card('每週運動參考',table(['星期','活動'],(state.config.info?.exercise||[])));h+=card('健康備註',note('healthnotes','自己的健康觀察與就醫紀錄（本機儲存）'))}
+if(tab===7){h+=card('工作與收入',infoText('job')+note('job','聘用條件、薪資及排班'));h+=card('財務與生活願望',list('wish',[])+note('money','財務與購物規劃'))}
+if(tab===8){let a=(state.config.info?.clean||[]);h+=infoText('cleanIntro')+a.map(([d,t,v],i)=>card(d+'｜'+t,list('clean'+i,v.split('|')))).join('')}
+if(tab===9){h+=settingsPanel();h+=backupPanel();h+=card('備份與還原','<p>勾選、頁數及筆記會自動保存在目前瀏覽器。不同裝置、網址或瀏覽器不會自動同步。清除瀏覽器資料可能遺失紀錄。</p><div class="toolbar"><button class="primary" onclick="exportData()">匯出 JSON 備份</button><label>匯入備份 <input type="file" accept=".json" onchange="importData(this)"></label></div><p>匯入會取代目前紀錄。</p><button class="danger" onclick="if(confirm(\'確定清空全部紀錄？建議先備份。\')){snapshot(JSON.stringify(state),true);state={checks:{},days:{},values:{}};save();render()}">清空全部紀錄</button>');h+=card('使用說明','這是單檔本機網站，沒有帳號、伺服器或雲端同步。可放到靜態網站空間使用，但原本本機紀錄需要手動匯入。')}
+if(typeof tab==='string'){let p=state.config.pages.find(x=>x.id===tab);if(p)h+=card('自訂清單',editableList('custom'+p.id,[]))+card('留言紀錄',note('customnote'+p.id,'新增紀錄'))}if(tab!==9)h+=card('自訂補充清單',editableList('extra'+tab,[]));document.getElementById('main').innerHTML=h;document.querySelectorAll('[data-k]').forEach(el=>el.onchange=()=>{state.checks[el.dataset.k]=el.checked;save();if(tab===0){let n=dailyRows().filter(x=>state.checks['d'+day+'-'+x.id]).length;document.querySelector('.stat').textContent=n+'/'+dailyRows().length;document.querySelector('.kpi strong').textContent=n+'/'+dailyRows().length;document.querySelector('progress').value=n}});document.querySelectorAll('[data-v]').forEach(el=>{el.oninput=()=>{state.values[el.dataset.v]=el.value;save();if(tab===0){let k=['log'+day+'0','log'+day+'1','log'+day+'9'].indexOf(el.dataset.v);if(k>=0)document.querySelectorAll('.kpi strong')[k+1].textContent=el.value||'—'}if(tab===2)weekSum()};if(tab===5&&(el.dataset.v.startsWith('pages')||el.dataset.v==='target'))el.onchange=()=>render()});bindDrafts();if(tab===2)weekSum()}
+function weekSum(){let d=(state.config.info?.weekly||[]).map(x=>Number(x.split('|')[1])),sum=d.reduce((s,v,i)=>s+(Number(state.values['week'+i]??v)||0),0);document.getElementById('weeksum').textContent=`已安排 ${sum} 小時｜${sum<=168?'剩餘 '+(168-sum):'超出 '+(sum-168)} 小時`}
+function go(i){tab=i;render();window.scrollTo(0,0)}function toggle(k){state.checks[k]=!state.checks[k];save();render()}function exportData(){downloadRaw(JSON.stringify({...state,backupHistory:getSnapshots()},null,2),'life-plan-'+today()+'.json');try{localStorage.setItem('daily_nichi_v6-export',today())}catch(e){}if(tab===9)render()}async function importData(el){try{let s=JSON.parse(await el.files[0].text());if(!s||typeof s.checks!=='object'||!s.checks||typeof s.values!=='object'||!s.values||Array.isArray(s.checks)||Array.isArray(s.values))throw Error();if(confirm('以備份取代目前紀錄？')){snapshot(JSON.stringify(state),true);let history=Array.isArray(s.backupHistory)?s.backupHistory.filter(x=>x&&typeof x.raw==='string'):[];delete s.backupHistory;state=s;ensureConfig();if(history.length){try{localStorage.setItem('daily_nichi_v6-backups',JSON.stringify([...getSnapshots(),...history].sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,30)))}catch(e){}}save();render()}}catch(e){alert('無法讀取備份，請選擇正確的 JSON 檔案。')}}
+function getSnapshots(){try{return JSON.parse(localStorage.getItem('daily_nichi_v6-backups')||'[]').filter(x=>x&&typeof x.raw==='string')}catch(e){return []}}
+function snapshot(raw,force=false){try{let a=getSnapshots(),d=today();if(!force&&a[0]?.day===d&&!a[0].pinned)a.shift();a.unshift({day:d,at:new Date().toISOString(),raw,pinned:force});let keep=a.slice(0,30);while(keep.length){try{localStorage.setItem('daily_nichi_v6-backups',JSON.stringify(keep));return true}catch(e){keep.pop()}}}catch(e){}return false}
+function backupPanel(){let a=getSnapshots();let last='';try{last=localStorage.getItem('daily_nichi_v6-export')||''}catch(e){}return card('自動備份與歷史版本',`<p>每次修改自動儲存，另保留最近最多30份每日版本（容量不足時會減少）。匯入或清空前也會保留一份版本。這些版本仍在同一瀏覽器，清除網站資料時也可能消失。</p><p>最近一次備份檔匯出：${esc(last||'尚未匯出')}（不代表檔案已成功存入手機）</p><div class="toolbar"><button onclick="exportData()" class="primary">下載完整備份檔</button></div><p>建議將 JSON 檔存至 iCloud Drive 或其他獨立儲存空間。</p>${a.length?a.map((x,i)=>`<div class="toolbar" style="margin:8px 0"><span>${esc(new Date(x.at).toLocaleString('zh-TW'))}${x.pinned?'（操作前）':''}</span><button onclick="restoreSnapshot(${i})">還原</button><button onclick="downloadSnapshot(${i})">下載</button></div>`).join(''):'<p>尚無歷史版本，首次修改後會自動建立。</p>'}`)}
+function restoreSnapshot(i){let x=getSnapshots()[i];if(!x||!confirm('還原此版本？目前紀錄將先保存為歷史版本。'))return;try{let next=JSON.parse(x.raw);if(!next.checks||!next.values)throw Error();snapshot(JSON.stringify(state),true);state=next;ensureConfig();save();render()}catch(e){alert('版本無法讀取')}}
+function downloadSnapshot(i){let x=getSnapshots()[i];if(x)downloadRaw(x.raw,'life-plan-history-'+x.at.replace(/[:.]/g,'-')+'.json')}
+function downloadRaw(raw,name){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+
+
+let planYear=2027;const uid=()=> 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+function ensureConfig(){let c=state.config??={};c.names??={};c.order??=tabs.map((_,i)=>i);c.hidden??=[];c.pages??=[];c.lists??={};c.dailyVersions??=[];c.works??={};c.gantt??={};c.goals??=JSON.parse(JSON.stringify(groups));c.thesis??=thesis.map(([date,text],i)=>({id:String(i),date,text,archived:false}));state.schema=6;return c}
+function rows(k,a=[]){let c=ensureConfig();return c.lists[k]??=(a.map((text,i)=>({id:String(i),text,archived:false})))}
+function dailyRows(){let c=ensureConfig(),base=rows('daily',daily);let v=c.dailyVersions.filter(x=>x.from<=day).sort((a,b)=>a.from.localeCompare(b.from)).at(-1);if(v)return v.items.filter(x=>!x.archived);return (c.dailyOriginal||base).filter(x=>!x.archived)}
+function thesisRows(){return ensureConfig().thesis.filter(x=>!x.archived)}
+function editListButton(k){return `<button class="edit-trigger" onclick="editList('${k}')">編輯選項</button>`}
+function editableList(k,a){return rows(k,a).filter(x=>!x.archived).map(x=>check(k+'-'+x.id,x.text)).join('')+editListButton(k)}
+function yearPicker(){return `<div class="toolbar"><label>計畫年度 <select onchange="planYear=Number(this.value);render()">${[2027,2028,2029].map(y=>`<option ${y===planYear?'selected':''}>${y}</option>`).join('')}</select></label></div>`}
+function artKey(k,i){return k+(planYear===2027?'':'Y'+planYear+'-')+i}
+function creativeRows(){let c=ensureConfig();return (c.works[planYear]??=(planYear===2027?creative.map((row,i)=>({id:String(i),row:[...row],archived:false})):[])).filter(x=>!x.archived)}
+let defaultBars=[];function ganttRows(b){defaultBars=b;return (ensureConfig().gantt[planYear]??=(planYear===2027?b.map((row,i)=>({id:String(i),row:[...row],archived:false})):[])).filter(x=>!x.archived)}
+let dialog=document.createElement('dialog');dialog.id='editor';document.body.append(dialog);function modal(title,body,commit){dialog.innerHTML=`<h3>${esc(title)}</h3><div id="editorBody">${body}</div><div class="toolbar editor-footer"><button id="cancelEdit">取消</button><button id="commitEdit" class="primary">儲存修改</button></div>`;dialog.querySelector('#cancelEdit').onclick=()=>dialog.close();dialog.querySelector('#commitEdit').onclick=()=>{try{if(commit()===false)return;dialog.close();render()}catch(e){alert(e.message||'無法儲存')}};if(!dialog.open)dialog.showModal()}
+function safeCommit(fn){snapshot(JSON.stringify(state),true);fn();save()}
+function editCollection(title,source,fields,onSave,defaults){let data=JSON.parse(JSON.stringify(source));function show(){modal(title,`<p class="muted">封存不會刪除歷史紀錄。名稱若代表全新事項，請新增而非改名。</p><div id="editRows">${data.map((x,i)=>`<div class="edit-row"><div class="toolbar"><b>${i+1}${x.archived?'・已封存':''}</b><button data-action="up" data-i="${i}">↑</button><button data-action="down" data-i="${i}">↓</button><button data-action="archive" data-i="${i}">${x.archived?'還原':'封存'}</button></div>${fields.map(f=>`<label>${esc(f.label)}<input data-index="${i}" data-field="${f.key}" type="${f.type||'text'}" value="${esc(f.get(x))}" ${f.type==='number'?'min="0"':''}></label>`).join('')}</div>`).join('')}</div><button id="addRow">＋ 新增項目</button>`,()=>{if(data.some(x=>!fields[0].get(x).trim())){alert('名稱不能空白');return false}safeCommit(()=>onSave(data))});dialog.querySelectorAll('[data-field]').forEach(e=>e.oninput=()=>{let f=fields.find(f=>f.key===e.dataset.field);f.set(data[+e.dataset.index],e.value)});dialog.querySelectorAll('[data-action]').forEach(e=>e.onclick=()=>{let i=+e.dataset.i,a=e.dataset.action;if(a==='archive')data[i].archived=!data[i].archived;else{let j=i+(a==='up'?-1:1);if(j>=0&&j<data.length)[data[i],data[j]]=[data[j],data[i]]}show()});dialog.querySelector('#addRow').onclick=()=>{data.push({id:uid(),archived:false,...defaults()});show()}}show()}
+const textField={key:'text',label:'名稱',get:x=>x.text,set:(x,v)=>x.text=v};
+function editList(k){let c=ensureConfig(),a=k==='daily'?rows('daily',daily):k==='thesis'?c.thesis:rows(k);let f=k==='thesis'?[textField,{key:'date',label:'期限',get:x=>x.date,set:(x,v)=>x.date=v}]:[textField];editCollection('編輯清單',a,f,data=>{if(k==='daily'){c.dailyOriginal??=JSON.parse(JSON.stringify(a));c.dailyVersions=c.dailyVersions.filter(x=>x.from!==today());c.dailyVersions.push({from:today(),items:JSON.parse(JSON.stringify(data))});c.lists.daily=data}else if(k==='thesis')c.thesis=data;else c.lists[k]=data},()=>({text:'',date:''}))}
+function editWorks(){creativeRows();let fs=['作品名稱','活動日期','完稿期限','目標頁數','說明'].map((label,i)=>({key:String(i),label,type:i===3?'number':'text',get:x=>String(x.row[i]??''),set:(x,v)=>x.row[i]=i===3?Math.max(1,Number(v)||1):v}));editCollection('編輯作品',state.config.works[planYear],fs,a=>state.config.works[planYear]=a,()=>({row:['','','',4,'']}))}
+function editGantt(){ganttRows(defaultBars);let fs=['項目','開始月份（1–12）','結束月份（1–12）'].map((label,i)=>({key:String(i),label,type:i?'number':'text',get:x=>String(i===1?x.row[i]+1:x.row[i]),set:(x,v)=>x.row[i]=i===1?Math.max(0,Math.min(11,(Number(v)||1)-1)):i===2?Math.max(1,Math.min(12,Number(v)||1)):v}));editCollection('編輯甘特圖',state.config.gantt[planYear],fs,a=>{a.forEach(x=>x.row[2]=Math.max(x.row[1]+1,x.row[2]));state.config.gantt[planYear]=a},()=>({row:['',0,1,'#A7BACB']}))}
+function editGoals(){let a=JSON.parse(JSON.stringify(state.config.goals));modal('編輯81格（中心保持健康）',a.map((g,i)=>`<div class="edit-row"><label>主軸<input data-g="${i}" data-j="-1" value="${esc(g[0])}"></label>${g[2].split('|').map((t,j)=>`<label>細項 ${j+1}<input data-g="${i}" data-j="${j}" value="${esc(t)}"></label>`).join('')}</div>`).join(''),()=>{dialog.querySelectorAll('[data-g]').forEach(e=>{let g=a[+e.dataset.g],j=+e.dataset.j,v=e.value.trim().replace(/\|/g,'／');if(!v)return;if(j<0)g[0]=v;else{let z=g[2].split('|');z[j]=v;g[2]=z.join('|')}});safeCommit(()=>state.config.goals=a)})}
+function settingsPanel(){let c=ensureConfig();return card('自行管理網站',`<p>不必修改程式。頁面與選項封存後可還原，資料仍保留。</p><div class="toolbar"><button onclick="editPages()">頁面名稱、排序與封存</button><button onclick="editList('daily')">每日習慣</button><button onclick="editGoals()">81格</button><button onclick="newPage()">＋ 新增頁面</button></div>`)}
+function editPages(){let c=ensureConfig(),a=c.order.map(i=>({id:String(i),text:c.names[i]||tabs[i],archived:c.hidden.includes(i)})).concat(c.pages.map(p=>({id:p.id,text:p.title,archived:p.archived})));editCollection('編輯頁面',a,[textField],data=>{c.order=data.filter(x=>/^\d+$/.test(x.id)).map(x=>+x.id);c.hidden=data.filter(x=>x.archived&&/^\d+$/.test(x.id)&&x.id!=='9').map(x=>+x.id);data.forEach(x=>{if(/^\d+$/.test(x.id))c.names[x.id]=x.text;else{let p=c.pages.find(p=>p.id===x.id);if(p){p.title=x.text;p.archived=x.archived}else c.pages.push({id:x.id,title:x.text,archived:x.archived})}})},()=>({text:''}))}
+function newPage(){let t=prompt('新頁面名稱');if(t?.trim()){safeCommit(()=>state.config.pages.push({id:uid(),title:t.trim(),archived:false}));render()}}
+
+try{if(localStorage.getItem('daily_nichi_v6')&&!getSnapshots().length)snapshot(JSON.stringify(state))}catch(e){}render();</script></html>
